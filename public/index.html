@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Pillars of Creation · Eagle Nebula</title>
+<script>
+if (location.pathname.endsWith('/pillars')) {
+  history.replaceState(null, '', location.pathname + '/' + location.search + location.hash)
+}
+</script>
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<main id="sky">
+  <img id="poster" src="poster.webp" fetchpriority="high" alt="Three backlit columns of amber dust against a blue star-forming nebula">
+  <video id="film" playsinline muted loop hidden poster="poster.webp"></video>
+  <canvas id="space" aria-label="3D view. Drag to orbit, scroll or pinch to zoom. Arrow keys rotate, space toggles motion, R returns to the opening view." tabindex="0"></canvas>
+  <canvas id="frame" aria-hidden="true"></canvas>
+</main>
+<header>
+  <div class="legend"><img src="mark.svg" alt=""> M16 <span></span> Eagle Nebula</div>
+  <h1>Pillars of Creation</h1>
+</header>
+<div id="utility">
+  <button id="about" aria-label="About this view" data-hint="About this view"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-9v.6" stroke-width="1.9"/></svg></button>
+  <button id="expand" aria-label="Full screen" data-hint="Full screen"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 0v5h-5"/></svg><svg viewBox="0 0 24 24" hidden><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button>
+</div>
+<div id="loading" role="status">Loading volume</div>
+<div id="footer">
+  <button id="reference" aria-label="View Hubble reference"><img src="hubble.webp" alt=""><span>Hubble<span class="long"> reference</span></span>
+    <svg viewBox="0 0 24 24"><path d="M6 18 18 6m-9 0h9v9"/></svg>
+  </button>
+  <nav id="dock" aria-label="Scene controls">
+    <button id="play" aria-label="Pause orbit" data-hint="Pause orbit">
+      <svg viewBox="0 0 24 24" class="solid"><rect x="6" y="5" width="4" height="14" rx=".9"/><rect x="14" y="5" width="4" height="14" rx=".9"/></svg>
+      <svg viewBox="0 0 24 24" class="solid" hidden><path d="M7 5.4Q7 3.9 8.4 4.7l11.2 6.5q1.4.8 0 1.6L8.4 19.3Q7 20.1 7 18.6Z"/></svg>
+    </button>
+    <i></i>
+    <button id="minus" aria-label="Zoom out" data-hint="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="plus" aria-label="Zoom in" data-hint="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="reset" aria-label="Reset view" data-hint="Reset view"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 9a8 8 0 1 1 .4 7"/></svg></button>
+    <i></i>
+    <button id="cube" aria-label="Coordinate frame" aria-pressed="true" data-hint="Hide frame"><svg viewBox="0 0 24 24"><path d="m12 2.5 8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3ZM3.5 7.3 12 12l8.5-4.7M12 12v9.5"/></svg></button>
+    <button id="adjust" aria-label="Display settings" aria-expanded="false" aria-controls="settings" data-hint="Display settings"><svg viewBox="0 0 24 24"><path d="M4 7h3m5 0h8M4 17h8m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button>
+  </nav>
+  <a id="save" aria-label="Download film" href="pillars.mp4" download="Pillars of Creation.mp4"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Download<span class="long"> film</span></a>
+</div>
+<section id="settings" hidden aria-label="Display settings">
+  <div class="setting-head"><h2>Display</h2><button id="defaults">Reset</button></div>
+  <label>Starlight<input type="range" id="stars" min="0" max="210" value="105"></label>
+  <label>Exposure<input type="range" id="exposure" min="15" max="245" value="102"></label>
+  <label>Dust density<input type="range" id="depth" min="5" max="250" value="100"></label>
+  <label>Orbit period<select id="period"><option value="120">2 minutes</option><option value="60" selected>1 minute</option><option value="20">20 seconds</option></select></label>
+  <label>Rendering<select id="detail"><option value="auto">Adaptive</option><option value="high">Fine</option><option value="low">Economy</option></select></label>
+  <button id="snap"><svg viewBox="0 0 24 24"><path d="M3 7h5l1.6-2.5h4.8L16 7h5v12H3z"/><circle cx="12" cy="13" r="3.6"/></svg>Save current view</button>
+</section>
+<dialog id="info" aria-labelledby="info-title">
+  <form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+  <div class="legend">M16 <span></span> Eagle Nebula</div>
+  <h2 id="info-title">Pillars of Creation</h2>
+  <p>New stars form inside these cold columns of gas and dust. Ultraviolet light from nearby young stars lights up their rims and slowly erodes them.</p>
+  <p>Drag to orbit. Scroll or pinch to zoom. Shift-drag or slide two fingers to pan. Press Space to pause, R to reset or H to hide the controls.</p>
+  <p><a href="pillars-1080.mp4" download="Pillars of Creation 1080.mp4">Download the smaller film</a> · 1080 × 1080</p>
+  <details><summary>How this view was made</summary>
+  <p>Four <a href="https://science.nasa.gov/asset/webb/pillars-of-creation-model-for-3d-printing/" target="_blank" rel="noopener">STScI models</a> by Leah Hustak and Ralf Crawford define the shapes. Their spacing is compressed in depth. A GPU ray marcher integrates dust and glowing gas, then applies a subtractive color process inspired by photographic dyes.</p>
+  <p>The star field uses 822 point sources extracted from <a href="https://esahubble.org/images/heic1501a/" target="_blank" rel="noopener">Hubble’s visible-light image</a> plus fainter procedural stars. Star depths, gas textures, illumination and color are artistic choices. The axes use normalized coordinates.</p>
+  <p>Image credit goes to NASA, ESA/Hubble and the Hubble Heritage Team (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Inspired by <a href="https://space.denysbondartsov.com/nebula/westerlund-2/" target="_blank" rel="noopener">Westerlund 2 by Denys Bondartsov</a>.</p>
+  </details>
+</dialog>
+<dialog id="photo" aria-label="Hubble reference">
+  <form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+  <img src="hubble.webp" alt="Pillars of Creation seen in visible light by the Hubble Space Telescope">
+  <div><a href="https://esahubble.org/images/heic1501a/" target="_blank" rel="noopener">Hubble · Visible light ↗</a>
+  <small>NASA, ESA/Hubble and the Hubble Heritage Team</small></div>
+</dialog>
+<noscript><a href="pillars-1080.mp4">Watch the 20-second orbit</a></noscript>
+</body></html>

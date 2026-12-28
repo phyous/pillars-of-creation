@@ -18,3 +18,6 @@ public/*.webp
 public/*.br
 public/*.jpg
 .env*
+!public/stars.bin
+!public/hubble.webp
+!public/poster.webp
