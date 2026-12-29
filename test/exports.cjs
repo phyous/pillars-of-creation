@@ -43,7 +43,7 @@ async function checkPrompt(page, mobile) {
   const copy = dialog.locator('#copy-prompt');
   const text = () => dialog.locator('#prompt-text p').allTextContents().then(parts => parts.join('\n\n'));
   const template = await text();
-  for (const phrase of ['[TARGET]', '3D', '2160 × 2160', '1080 × 1080']) assert(template.includes(phrase));
+  for (const phrase of ['[TARGET]', '3D', 'https://github.com/phyous/pillars-of-creation', '2160 × 2160', '1080 × 1080']) assert(template.includes(phrase));
   const checkCopy = async (subject) => {
     const expected = template.replace('[TARGET]', subject);
     assert.equal(await text(), expected);
