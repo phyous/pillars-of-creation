@@ -34,7 +34,7 @@ async function checkDownloads(page, mobile) {
 }
 
 async function checkPrompt(page, mobile) {
-  const open = page.locator('#remix');
+  const open = page.getByRole('button', {name: 'Build your own', exact: true});
   if (mobile) await open.tap();
   else await open.click();
   const dialog = page.locator('#prompt-dialog');

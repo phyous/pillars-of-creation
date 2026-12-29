@@ -4,7 +4,11 @@
 
 Orbit the star-forming columns of the Eagle Nebula in a WebGL 2 volume rendering inspired by [Denys Bondartsov’s Westerlund 2](https://x.com/ZimOby/status/2137209851755282684). Both silent films capture the same 20-second loop at 60 fps.
 
-<p align="center"><img src="public/poster.webp" alt="A volume rendering of three glowing columns of gas and dust in the Eagle Nebula" width="520"></p>
+<p align="center">
+  <a href="https://phyous.github.io/pillars-of-creation/">
+    <img src="media/orbit.gif" alt="A complete orbit around the glowing columns of gas and dust in the Eagle Nebula" width="420" height="420">
+  </a>
+</p>
 
 ## Run the viewer
 
@@ -20,7 +24,7 @@ Open [the viewer](http://127.0.0.1:8861/). The browser fetches local files over 
 
 Drag to orbit, scroll or pinch to zoom, and Shift-drag or use two fingers to pan. Space toggles rotation, R resets the camera, B toggles the frame, F enters full screen and H hides the controls. Display settings include light, dust, orbit speed, quality and PNG export.
 
-Select **Prompt** and either enter a target such as Saturn, a catalogue ID or coordinates, or keep the `[TARGET]` placeholder. **Copy prompt** puts the complete instructions on the clipboard for use with a coding agent. The target stays in your browser.
+Select **Build your own** and either enter a target such as Saturn, a catalogue ID or coordinates, or keep the `[TARGET]` placeholder. **Copy prompt** puts the complete instructions on the clipboard for use with a coding agent. The target stays in your browser.
 
 ## Publish a copy
 
