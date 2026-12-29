@@ -21,3 +21,7 @@ public/*.jpg
 !public/stars.bin
 !public/hubble.webp
 !public/poster.webp
+!public/field-160.gz
+!public/field-320.gz
+!public/pillars.mp4
+!public/pillars-1080.mp4

@@ -242,9 +242,70 @@ $('snap').onclick=()=>{
   const a=document.createElement('a');a.download='Pillars of Creation.png';
   a.href=out.toDataURL();a.click();
 };
-for(const [key,id] of [['about','info'],['reference','photo']]){
+const targetInput=$('target'), preview=$('prompt-text'), copy=$('copy-prompt');
+const examples=document.querySelectorAll('.examples button');
+const targetName=$('target-name'), message=$('copy-message');
+const copyHint=message.textContent;
+function promptFade(){
+  preview.classList.toggle('end',preview.scrollHeight-preview.clientHeight-preview.scrollTop<2);
+}
+preview.onscroll=promptFade;
+new ResizeObserver(promptFade).observe(preview);
+let copiedTimer;
+function feedback(done=false, text=copyHint){
+  clearTimeout(copiedTimer);
+  copy.querySelector('span').textContent=done?'Copied':'Copy prompt';
+  const [sheets,check]=copy.querySelectorAll('svg');
+  sheets.toggleAttribute('hidden',done);
+  check.toggleAttribute('hidden',!done);
+  message.textContent=text;
+  copy.classList.toggle('copied',done);
+  if(done)copiedTimer=setTimeout(()=>feedback(),2500);
+}
+function editTarget(){
+  const target=targetInput.value.trim();
+  targetName.textContent=target||'[TARGET]';
+  $('clear-target').hidden=!targetInput.value;
+  for(const button of examples)
+    button.setAttribute('aria-pressed',String(button.dataset.target===target));
+  preview.scrollTop=0;
+  feedback();
+}
+targetInput.oninput=editTarget;
+$('clear-target').onclick=()=>{
+  targetInput.value='';editTarget();targetInput.focus();
+};
+for(const button of examples)button.onclick=()=>{
+  targetInput.value=button.getAttribute('aria-pressed')==='true'?'':button.dataset.target;
+  editTarget();
+};
+copy.onclick=async()=>{
+  const prompt=Array.from(preview.children,p=>p.textContent).join('\n\n');
+  try{
+    await navigator.clipboard.writeText(prompt);
+    feedback(true,'Prompt copied to clipboard.');
+  }catch{
+    preview.focus();
+    const selection=window.getSelection();
+    selection.selectAllChildren(preview);
+    preview.classList.add('end');
+    feedback(false,'Text selected. Use your device’s Copy command.');
+  }
+};
+$('prompt-dialog').addEventListener('close',()=>feedback());
+
+for(const [key,id] of [['about','info'],['reference','photo'],['save','downloads'],['remix','prompt-dialog']]){
   const d=$(id);
-  $(key).onclick=()=>{if(video)film.pause();d.showModal()};
+  $(key).onclick=()=>{
+    settings(false);
+    if(video)film.pause();
+    d.showModal();
+    d.scrollTop=0;
+    if(id==='prompt-dialog'){
+      preview.scrollTop=0;
+      promptFade();
+    }
+  };
   d.onclick=e=>{
     const r=d.getBoundingClientRect();
     if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close();

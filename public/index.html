@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>Pillars of Creation · Eagle Nebula</title>
+<meta name="description" content="Orbit the Pillars of Creation in a 3D rendering of the Eagle Nebula. Explore the Hubble reference, download the film or adapt the prompt for another patch of sky.">
 <script>
 if (location.pathname.endsWith('/pillars')) {
   history.replaceState(null, '', location.pathname + '/' + location.search + location.hash)
@@ -48,7 +49,16 @@ if (location.pathname.endsWith('/pillars')) {
     <button id="cube" aria-label="Coordinate frame" aria-pressed="true" data-hint="Hide frame"><svg viewBox="0 0 24 24"><path d="m12 2.5 8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3ZM3.5 7.3 12 12l8.5-4.7M12 12v9.5"/></svg></button>
     <button id="adjust" aria-label="Display settings" aria-expanded="false" aria-controls="settings" data-hint="Display settings"><svg viewBox="0 0 24 24"><path d="M4 7h3m5 0h8M4 17h8m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button>
   </nav>
-  <a id="save" aria-label="Download film" href="pillars.mp4" download="Pillars of Creation.mp4"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Download<span class="long"> film</span></a>
+  <div id="exports">
+    <button id="remix" aria-haspopup="dialog" aria-controls="prompt-dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c.8 6.3 2.2 7.9 8 9-5.8 1-7.2 2.7-8 9-.9-6.3-2.3-8-8-9 5.7-1.1 7.1-2.7 8-9Z"/><path d="M19 2v6m-3-3h6"/></svg>
+      Prompt
+    </button>
+    <button id="save" aria-haspopup="dialog" aria-controls="downloads">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <span>Download<span class="long"> film</span></span>
+    </button>
+  </div>
 </div>
 <section id="settings" hidden aria-label="Display settings">
   <div class="setting-head"><h2>Display</h2><button id="defaults">Reset</button></div>
@@ -59,17 +69,73 @@ if (location.pathname.endsWith('/pillars')) {
   <label>Rendering<select id="detail"><option value="auto">Adaptive</option><option value="high">Fine</option><option value="low">Economy</option></select></label>
   <button id="snap"><svg viewBox="0 0 24 24"><path d="M3 7h5l1.6-2.5h4.8L16 7h5v12H3z"/><circle cx="12" cy="13" r="3.6"/></svg>Save current view</button>
 </section>
+<dialog id="downloads" class="sheet" aria-labelledby="download-title">
+  <form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+  <div class="sheet-top">
+    <div class="legend"><img src="mark.svg" alt="">Pillars of Creation</div>
+    <h2 id="download-title">Download film</h2>
+    <p>20 seconds <span>·</span> 60 fps <span>·</span> MP4</p>
+  </div>
+  <div class="sizes">
+    <a href="pillars.mp4" download="Pillars of Creation - 2160.mp4">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><path d="M6.5 10V6.5H10m4 11h3.5V14"/></svg>
+      <span>Full resolution<small>2160 × 2160 <span>·</span> 99.6 MB</small></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+    </a>
+    <a href="pillars-1080.mp4" download="Pillars of Creation - 1080.mp4">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3" stroke-dasharray="2 3" opacity=".65"/><rect x="7" y="7" width="10" height="10" rx="1.6"/></svg>
+      <span>Compact<small>1080 × 1080 <span>·</span> 11.4 MB</small></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+    </a>
+  </div>
+</dialog>
+<dialog id="prompt-dialog" class="sheet" aria-labelledby="prompt-title">
+  <form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+  <div class="sheet-top">
+    <div class="legend"><img src="mark.svg" alt="">Scene prompt</div>
+    <h2 id="prompt-title">Choose a subject</h2>
+    <p>Pick a target or copy the template as it is.</p>
+  </div>
+  <div class="subject">
+    <label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="1.3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+      <input id="target" type="text" aria-label="Celestial target" placeholder="Name, ID or coordinates" autocomplete="off" maxlength="180" spellcheck="false">
+    </label>
+    <button id="clear-target" hidden aria-label="Clear target"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+  </div>
+  <div class="examples" role="group" aria-label="Example targets">
+    <button data-target="Saturn" aria-pressed="false">Saturn</button>
+    <button data-target="Andromeda Galaxy (M31)" aria-pressed="false">Andromeda</button>
+    <button data-target="Orion Nebula (M42)" aria-pressed="false">Orion Nebula</button>
+  </div>
+  <div id="prompt-text" tabindex="0" role="region" aria-label="Prompt preview">
+    <p>Build an interactive 3D portrait of <mark id="target-name">[TARGET]</mark> and render a seamless orbital film from the same scene.</p>
+    <p>Find a credited observation, catalogue or physical model of the target. For coordinates, identify the sky region and state the field of view. Match the opening composition, orientation, scale and distinctive features to the best reference. Label inferred depths, colors and simulated details. If observations are unavailable, explain the assumptions behind the simulation.</p>
+    <p>Build real 3D geometry with parallax and occlusion from every angle. Use WebGL 2 and custom GLSL. For nebulae, precompute a volume and ray march light emission and dust absorption. For galaxies, model the disk, bulge and dust lanes where present. Use measured star positions for clusters, lit terrain and atmospheres for planets, or an appropriate physical model for other targets.</p>
+    <p>Frame the subject in deep black with a faint optional XYZ cube, delicate axis ticks, luminous highlights and fine shadow detail. Derive the palette from the reference and apply subtle subtractive film color. Keep the silhouette legible throughout a slow 360° orbit with a gentle change in elevation.</p>
+    <p>Build a responsive full-screen viewer with a serif title, muted gold accents and compact controls. Support drag, pinch, pan, pause, reset, exposure, PNG capture and reference viewing. Adapt rendering quality to the device and fall back to video when needed.</p>
+    <p>Render a silent 20-second loop at 60 fps without interface controls. Offer two H.264 MP4 downloads at 2160 × 2160 and 1080 × 1080 with file sizes. Bundle all assets locally in a static site that works under a GitHub Pages project path. Test the loop, downloads and touch controls. Deliver the site, films, source credits and rebuild instructions.</p>
+  </div>
+  <div class="copy-row">
+    <span id="copy-message" role="status">Paste into a coding agent.</span>
+    <button id="copy-prompt">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12.5" height="13" rx="2.2"/><path d="M15.5 8V5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2H8"/></svg>
+      <svg viewBox="0 0 24 24" hidden aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+      <span>Copy prompt</span>
+    </button>
+  </div>
+</dialog>
 <dialog id="info" aria-labelledby="info-title">
   <form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
   <div class="legend">M16 <span></span> Eagle Nebula</div>
   <h2 id="info-title">Pillars of Creation</h2>
   <p>New stars form inside these cold columns of gas and dust. Ultraviolet light from nearby young stars lights up their rims and slowly erodes them.</p>
   <p>Drag to orbit. Scroll or pinch to zoom. Shift-drag or slide two fingers to pan. Press Space to pause, R to reset or H to hide the controls.</p>
-  <p><a href="pillars-1080.mp4" download="Pillars of Creation 1080.mp4">Download the smaller film</a> · 1080 × 1080</p>
   <details><summary>How this view was made</summary>
   <p>Four <a href="https://science.nasa.gov/asset/webb/pillars-of-creation-model-for-3d-printing/" target="_blank" rel="noopener">STScI models</a> by Leah Hustak and Ralf Crawford define the shapes. Their spacing is compressed in depth. A GPU ray marcher integrates dust and glowing gas, then applies a subtractive color process inspired by photographic dyes.</p>
   <p>The star field uses 822 point sources extracted from <a href="https://esahubble.org/images/heic1501a/" target="_blank" rel="noopener">Hubble’s visible-light image</a> plus fainter procedural stars. Star depths, gas textures, illumination and color are artistic choices. The axes use normalized coordinates.</p>
   <p>Image credit goes to NASA, ESA/Hubble and the Hubble Heritage Team (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Inspired by <a href="https://space.denysbondartsov.com/nebula/westerlund-2/" target="_blank" rel="noopener">Westerlund 2 by Denys Bondartsov</a>.</p>
+  <p><a href="https://github.com/phyous/pillars-of-creation" target="_blank" rel="noopener">Source code on GitHub</a> · <a href="OFL.txt" target="_blank" rel="noopener">Font license</a></p>
   </details>
 </dialog>
 <dialog id="photo" aria-label="Hubble reference">
@@ -78,5 +144,5 @@ if (location.pathname.endsWith('/pillars')) {
   <div><a href="https://esahubble.org/images/heic1501a/" target="_blank" rel="noopener">Hubble · Visible light ↗</a>
   <small>NASA, ESA/Hubble and the Hubble Heritage Team</small></div>
 </dialog>
-<noscript><a href="pillars-1080.mp4">Watch the 20-second orbit</a></noscript>
+<noscript>Download the film in <a href="pillars.mp4" download>2160 × 2160</a> or <a href="pillars-1080.mp4" download>1080 × 1080</a></noscript>
 </body></html>

@@ -36,8 +36,12 @@ function catalog(data){
 export async function loadVolume(n) {
   const res=await fetch('field-'+n+'.gz');
   if(!res.ok)throw Error('Cannot load the gas volume');
-  const raw=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-  if(raw.byteLength!==4*n**3)throw Error('Incomplete volume');
+  // Static hosts may deliver the gzip bytes or label them as HTTP content
+  // encoding, in which case the browser has already decompressed the body.
+  const file=await res.blob(), expected=4*n**3;
+  const raw=file.size===expected ? await file.arrayBuffer()
+    : await new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  if(raw.byteLength!==expected)throw Error('Incomplete volume');
   return new Uint8Array(raw);
 }
 
